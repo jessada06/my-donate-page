@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>KKU69</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #D4537E;
+    --pink-light: #FBEAF0;
+    --pink-mid: #F4C0D1;
+    --pink-dark: #993556;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --text-hint: #aaaaaa;
+    --border: #e8e8e8;
+    --border-focus: #D4537E;
+    --bg: #f7f7f7;
+    --surface: #ffffff;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 50px;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    font-family: 'Sarabun', sans-serif;
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    min-height: 100vh;
+    padding: 0 0 2rem;
+  }
+
+  /* ── Header ── */
+  .header {
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .icon-circle {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--pink-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .header h1 { font-size: 20px; font-weight: 600; color: var(--text); }
+  .header p  { font-size: 13px; color: var(--text-muted); margin-top: 2px; line-height: 1.5; }
+
+  /* ── Section ── */
+  .section { padding: 1.25rem 1.5rem 0; }
+
+  .field { margin-bottom: 1.25rem; }
+
+  .label-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .label {
+    font-size: 14px; font-weight: 500; color: var(--text);
+  }
+  .req { color: var(--pink); margin-left: 2px; }
+
+  /* Toggle anon */
+  .anon-row {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; color: var(--text-muted);
+  }
+  .toggle-wrap { position: relative; width: 38px; height: 22px; cursor: pointer; }
+  .toggle-wrap input { opacity:0; width:0; height:0; position:absolute; }
+  .track {
+    position: absolute; inset: 0;
+    background: #ddd; border-radius: 22px;
+    transition: background 0.2s;
+  }
+  .track::after {
+    content: '';
+    position: absolute;
+    width: 16px; height: 16px;
+    top: 3px; left: 3px;
+    background: #fff; border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .toggle-wrap input:checked ~ .track { background: var(--pink); }
+  .toggle-wrap input:checked ~ .track::after { transform: translateX(16px); }
+
+  /* Text inputs */
+  .input, textarea {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    color: var(--text);
+    background: var(--surface);
+    font-family: 'Sarabun', sans-serif;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    -webkit-appearance: none;
+  }
+  .input:focus, textarea:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(212,83,126,0.1);
+  }
+  .input::placeholder, textarea::placeholder { color: var(--text-hint); }
+  textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+  /* ── Amount ── */
+  .amount-display {
+    position: relative;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    cursor: text;
+  }
+  .amount-display:focus-within {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(212,83,126,0.1);
+  }
+  .amount-inner {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .baht-badge {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--pink);
+    background: var(--pink-light);
+    border-radius: 8px;
+    padding: 4px 9px;
+    line-height: 1;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+  }
+  .amount-number {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1;
+    min-width: 4ch;
+    letter-spacing: -0.3px;
+  }
+  .amount-number.placeholder { color: var(--text-hint); font-weight: 400; font-size: 17px; }
+  .amount-unit {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: auto;
+    padding-left: 4px;
+  }
+  /* Hidden real input */
+  .amount-real {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    width: 1px; height: 1px;
+  }
+
+  /* Quick amounts */
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .chip {
+    padding: 8px 16px;
+    border: 1.5px solid var(--pink-mid);
+    border-radius: var(--radius-pill);
+    background: var(--pink-light);
+    color: var(--pink-dark);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    font-family: 'Sarabun', sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active { transform: scale(0.95); }
+  .chip.active, .chip:hover {
+    background: var(--pink-mid);
+    border-color: var(--pink);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 0 1.5rem 1.25rem;
+  }
+
+  /* ── Payment methods ── */
+  .pay-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pay-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    font-family: 'Sarabun', sans-serif;
+    transition: border-color 0.15s, background 0.15s;
+    -webkit-tap-highlight-color: transparent;
+    text-align: left;
+  }
+  .pay-btn:active { transform: scale(0.98); }
+  .pay-btn.active {
+    border-color: var(--pink);
+    background: var(--pink-light);
+    color: var(--pink-dark);
+  }
+  .pay-icon-wrap {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .pay-btn.active .pay-icon-wrap { background: var(--pink-mid); }
+
+  /* ── PromptPay Panel ── */
+  .promptpay-panel {
+    margin-top: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    background: #fafafa;
+  }
+  .qr-frame {
+    width: 168px; height: 168px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .pp-label { font-size: 13px; color: var(--text-muted); }
+  .pp-number { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: 0.5px; }
+  .pp-amount { font-size: 13px; color: var(--pink); font-weight: 500; }
+
+  /* ── Bank list ── */
+  .bank-panel {
+    margin-top: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .bank-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bank-item:last-child { border-bottom: none; }
+  .bank-item:active { background: #f5f5f5; }
+  .bank-item.active { background: var(--pink-light); }
+  .bank-dot {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+  }
+  .bank-name { font-size: 14px; font-weight: 500; color: var(--text); }
+  .bank-check {
+    margin-left: auto;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--pink);
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 11px;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .bank-item.active .bank-check { opacity: 1; }
+
+  /* ── Donate Button ── */
+  .sticky-btn {
+    position: sticky;
+    bottom: 0;
+    padding: 1rem 1.5rem 1.5rem;
+    background: linear-gradient(to top, #fff 70%, transparent);
+  }
+  .donate-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-lg);
+    background: var(--pink);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Sarabun', sans-serif;
+    transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 16px rgba(212,83,126,0.3);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .donate-btn:hover { background: var(--pink-dark); box-shadow: 0 6px 20px rgba(212,83,126,0.4); }
+  .donate-btn:active { transform: scale(0.98); box-shadow: none; }
+
+  .hidden { display: none !important; }
+
+  /* desktop enhancements */
+  @media (min-width: 481px) {
+    .page { padding: 2rem 1rem 3rem; background: #f0f0f0; }
+    .card { min-height: auto; border-radius: 24px; box-shadow: 0 8px 40px rgba(0,0,0,0.08); }
+    .sticky-btn { position: static; background: none; padding-top: 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="card">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="icon-circle">🤝</div>
+      <div>
+        <h1>โดเนทให้เรา</h1>
+        <p>ขอบคุณที่ร่วมสนับสนุน ทุกยอดโดเนทมีความหมายมากครับ</p>
+      </div>
+    </div>
+
+    <!-- Name -->
+    <div class="section">
+      <div class="field">
+        <div class="label-row">
+          <span class="label">ชื่อเล่น <span class="req">*</span></span>
+          <div class="anon-row">
+            <span>กรอกชื่อ</span>
+            <label class="toggle-wrap">
+              <input type="checkbox" id="anon-toggle" />
+              <span class="track"></span>
+            </label>
+            <span>ไม่ระบุ</span>
+          </div>
+        </div>
+        <input class="input" type="text" id="name-input" placeholder="เช่น โอม, มิ้น, บอส..." />
+      </div>
+
+      <!-- Message -->
+      <div class="field">
+        <div class="label-row"><span class="label">ข้อความถึงเรา</span></div>
+        <textarea placeholder="ฝากข้อความอะไรก็ได้เลยนะครับ ✨"></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Amount -->
+    <div class="section">
+      <div class="field">
+        <div class="label-row"><span class="label">จำนวนเงิน <span class="req">*</span></span></div>
+
+        <!-- Display box — tappable -->
+        <div class="amount-display" id="amount-box" onclick="focusAmount()">
+          <div class="amount-inner">
+            <span class="baht-badge">฿ THB</span>
+            <span class="amount-number placeholder" id="amount-display">กรอกจำนวน</span>
+            <span class="amount-unit" id="amount-unit" style="display:none;">บาท</span>
+          </div>
+        </div>
+        <!-- Hidden real input -->
+        <input class="amount-real" type="number" id="amount" min="1" inputmode="numeric" />
+
+        <!-- Quick chips -->
+        <div class="chips">
+          <button class="chip" onclick="setAmount(20)">฿20</button>
+          <button class="chip" onclick="setAmount(50)">฿50</button>
+          <button class="chip" onclick="setAmount(100)">฿100</button>
+          <button class="chip" onclick="setAmount(200)">฿200</button>
+          <button class="chip" onclick="setAmount(500)">฿500</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Payment -->
+    <div class="section">
+      <div class="field">
+        <div class="label-row"><span class="label">ช่องทางการชำระ <span class="req">*</span></span></div>
+
+        <div class="pay-grid">
+          <button class="pay-btn" id="btn-promptpay" onclick="selectPay('promptpay')">
+            <div class="pay-icon-wrap">📱</div>
+            <span>พร้อมเพย์</span>
+          </button>
+          <button class="pay-btn" id="btn-bank" onclick="selectPay('bank')">
+            <div class="pay-icon-wrap">🏦</div>
+            <span>โอนธนาคาร</span>
+          </button>
+          <button class="pay-btn" id="btn-truemoney" onclick="selectPay('truemoney')">
+            <div class="pay-icon-wrap" style="font-size:10px;font-weight:700;color:#e0001a;">TM</div>
+            <span>TrueMoney</span>
+          </button>
+        </div>
+
+        <!-- PromptPay Panel -->
+        <div class="promptpay-panel hidden" id="promptpay-panel">
+          <div class="qr-frame">
+            <svg viewBox="0 0 160 160" width="160" height="160" xmlns="http://www.w3.org/2000/svg">
+              <rect width="160" height="160" fill="white"/>
+              <g fill="#1a1a1a">
+                <rect x="10" y="10" width="50" height="50" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+                <rect x="20" y="20" width="30" height="30" rx="2"/>
+                <rect x="100" y="10" width="50" height="50" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+                <rect x="110" y="20" width="30" height="30" rx="2"/>
+                <rect x="10" y="100" width="50" height="50" rx="4" fill="none" stroke="#1a1a1a" stroke-width="4"/>
+                <rect x="20" y="110" width="30" height="30" rx="2"/>
+                <rect x="72" y="10" width="8" height="8"/><rect x="84" y="10" width="8" height="8"/>
+                <rect x="72" y="22" width="8" height="8"/><rect x="84" y="22" width="8" height="8"/>
+                <rect x="72" y="34" width="8" height="8"/><rect x="84" y="46" width="8" height="8"/>
+                <rect x="72" y="46" width="8" height="8"/><rect x="72" y="58" width="8" height="8"/>
+                <rect x="84" y="58" width="8" height="8"/><rect x="72" y="70" width="8" height="8"/>
+                <rect x="84" y="70" width="8" height="8"/><rect x="100" y="72" width="8" height="8"/>
+                <rect x="112" y="72" width="8" height="8"/><rect x="124" y="72" width="8" height="8"/>
+                <rect x="136" y="72" width="8" height="8"/><rect x="148" y="72" width="8" height="8"/>
+                <rect x="10" y="72" width="8" height="8"/><rect x="22" y="72" width="8" height="8"/>
+                <rect x="34" y="72" width="8" height="8"/><rect x="46" y="72" width="8" height="8"/>
+                <rect x="58" y="72" width="8" height="8"/><rect x="10" y="84" width="8" height="8"/>
+                <rect x="22" y="84" width="8" height="8"/><rect x="46" y="84" width="8" height="8"/>
+                <rect x="72" y="84" width="8" height="8"/><rect x="84" y="84" width="8" height="8"/>
+                <rect x="100" y="84" width="8" height="8"/><rect x="124" y="84" width="8" height="8"/>
+                <rect x="148" y="84" width="8" height="8"/><rect x="10" y="96" width="8" height="8"/>
+                <rect x="34" y="96" width="8" height="8"/><rect x="58" y="96" width="8" height="8"/>
+                <rect x="84" y="96" width="8" height="8"/><rect x="112" y="96" width="8" height="8"/>
+                <rect x="136" y="96" width="8" height="8"/><rect x="72" y="100" width="8" height="8"/>
+                <rect x="100" y="108" width="8" height="8"/><rect x="124" y="108" width="8" height="8"/>
+                <rect x="148" y="108" width="8" height="8"/><rect x="72" y="112" width="8" height="8"/>
+                <rect x="84" y="112" width="8" height="8"/><rect x="112" y="120" width="8" height="8"/>
+                <rect x="136" y="120" width="8" height="8"/><rect x="72" y="124" width="8" height="8"/>
+                <rect x="100" y="132" width="8" height="8"/><rect x="124" y="132" width="8" height="8"/>
+                <rect x="148" y="132" width="8" height="8"/><rect x="72" y="136" width="8" height="8"/>
+                <rect x="84" y="136" width="8" height="8"/><rect x="112" y="144" width="8" height="8"/>
+                <rect x="136" y="144" width="8" height="8"/><rect x="72" y="148" width="8" height="8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="pp-label">สแกนโอนผ่านพร้อมเพย์</div>
+          <div class="pp-number">0XX-XXX-XXXX</div>
+          <div class="pp-amount" id="qr-amount-label"></div>
+        </div>
+
+        <!-- Bank Panel -->
+        <div class="bank-panel hidden" id="bank-panel">
+          <div class="bank-item" onclick="selectBank(this,'kbank','#1BA345','ธนาคารกสิกรไทย')">
+            <div class="bank-dot" style="background:#1BA345;">KBA</div>
+            <span class="bank-name">ธนาคารกสิกรไทย</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'scb','#4E2A7F','ธนาคารไทยพาณิชย์')">
+            <div class="bank-dot" style="background:#4E2A7F;">SCB</div>
+            <span class="bank-name">ธนาคารไทยพาณิชย์</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'ktb','#1AACE0','ธนาคารกรุงไทย')">
+            <div class="bank-dot" style="background:#1AACE0;">KTB</div>
+            <span class="bank-name">ธนาคารกรุงไทย</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'bbl','#1C4F9C','ธนาคารกรุงเทพ')">
+            <div class="bank-dot" style="background:#1C4F9C;">BBL</div>
+            <span class="bank-name">ธนาคารกรุงเทพ</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'bay','#D4970A','ธนาคารกรุงศรีอยุธยา')">
+            <div class="bank-dot" style="background:#FEC10E; color:#7a5800;">BAY</div>
+            <span class="bank-name">ธนาคารกรุงศรีอยุธยา</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'ttb','#0066B3','ธนาคารทหารไทยธนชาต')">
+            <div class="bank-dot" style="background:#0066B3;">TTB</div>
+            <span class="bank-name">ธนาคารทหารไทยธนชาต</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'gsb','#EB198D','ธนาคารออมสิน')">
+            <div class="bank-dot" style="background:#EB198D;">GSB</div>
+            <span class="bank-name">ธนาคารออมสิน</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'baac','#4CAF50','ธ.ก.ส.')">
+            <div class="bank-dot" style="background:#4CAF50;">BAAC</div>
+            <span class="bank-name">ธ.ก.ส.</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'uob','#003087','ธนาคารยูโอบี')">
+            <div class="bank-dot" style="background:#003087;">UOB</div>
+            <span class="bank-name">ธนาคารยูโอบี</span>
+            <div class="bank-check">✓</div>
+          </div>
+          <div class="bank-item" onclick="selectBank(this,'cimb','#CC0000','ธนาคารซีไอเอ็มบีไทย')">
+            <div class="bank-dot" style="background:#CC0000;">CIMB</div>
+            <span class="bank-name">ธนาคารซีไอเอ็มบีไทย</span>
+            <div class="bank-check">✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sticky Donate Button -->
+    <div class="sticky-btn">
+      <button class="donate-btn" onclick="submitDonation()">🤝 โดเนทเลย</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  /* ── Amount display logic ── */
+  let currentAmount = '';
+
+  function focusAmount() {
+    // Create a temporary visible input for mobile keyboard
+    const real = document.getElementById('amount');
+    real.style.cssText = 'position:fixed;bottom:0;left:0;width:100%;height:50px;font-size:16px;opacity:0.01;z-index:999;';
+    real.focus();
+  }
+
+  document.getElementById('amount').addEventListener('input', function() {
+    currentAmount = this.value;
+    updateAmountDisplay();
+    updateQrAmount();
+    syncChips();
+  });
+
+  document.getElementById('amount').addEventListener('blur', function() {
+    this.style.cssText = 'position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;';
+  });
+
+  function updateAmountDisplay() {
+    const el = document.getElementById('amount-display');
+    const unit = document.getElementById('amount-unit');
+    if (currentAmount && Number(currentAmount) > 0) {
+      el.textContent = Number(currentAmount).toLocaleString('th-TH');
+      el.classList.remove('placeholder');
+      unit.style.display = '';
+    } else {
+      el.textContent = 'กรอกจำนวน';
+      el.classList.add('placeholder');
+      unit.style.display = 'none';
+    }
+  }
+
+  function setAmount(v) {
+    currentAmount = String(v);
+    document.getElementById('amount').value = v;
+    updateAmountDisplay();
+    updateQrAmount();
+    syncChips(v);
+  }
+
+  function syncChips(active) {
+    document.querySelectorAll('.chip').forEach(b => {
+      const val = parseInt(b.textContent.replace('฿',''));
+      b.classList.toggle('active', val === Number(active || currentAmount));
+    });
+  }
+
+  function updateQrAmount() {
+    const el = document.getElementById('qr-amount-label');
+    if (el && currentAmount && Number(currentAmount) > 0) {
+      el.textContent = 'ยอด ฿' + Number(currentAmount).toLocaleString('th-TH');
+    } else if (el) { el.textContent = ''; }
+  }
+
+  /* ── Anon toggle ── */
+  document.getElementById('anon-toggle').addEventListener('change', function() {
+    const inp = document.getElementById('name-input');
+    inp.disabled = this.checked;
+    inp.placeholder = this.checked ? 'ไม่ระบุชื่อ' : 'เช่น โอม, มิ้น, บอส...';
+    if (this.checked) inp.value = '';
+  });
+
+  /* ── Payment ── */
+  let selectedPay = null;
+  let selectedBank = null;
+
+  function selectPay(type) {
+    selectedPay = type;
+    document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + type).classList.add('active');
+    document.getElementById('bank-panel').classList.add('hidden');
+    document.getElementById('promptpay-panel').classList.add('hidden');
+    if (type === 'bank') document.getElementById('bank-panel').classList.remove('hidden');
+    if (type === 'promptpay') { document.getElementById('promptpay-panel').classList.remove('hidden'); updateQrAmount(); }
+  }
+
+  function selectBank(el, id, color, name) {
+    document.querySelectorAll('.bank-item').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    selectedBank = { id, name };
+  }
+
+  /* ── Submit ── */
+  function submitDonation() {
+    const anon = document.getElementById('anon-toggle').checked;
+    const name = anon ? 'ไม่ระบุ' : document.getElementById('name-input').value.trim();
+    if (!anon && !name) { alert('กรุณากรอกชื่อเล่น หรือเลือกไม่ระบุ'); return; }
+    if (!currentAmount || Number(currentAmount) < 1) { alert('กรุณาระบุจำนวนเงิน'); return; }
+    if (!selectedPay) { alert('กรุณาเลือกช่องทางการชำระ'); return; }
+    if (selectedPay === 'bank' && !selectedBank) { alert('กรุณาเลือกธนาคาร'); return; }
+    const ch = selectedPay === 'promptpay' ? 'พร้อมเพย์' : selectedPay === 'truemoney' ? 'TrueMoney' : selectedBank.name;
+    alert('ขอบคุณมากครับ! 🙏\n\nชื่อ: ' + name + '\nจำนวน: ฿' + Number(currentAmount).toLocaleString('th-TH') + '\nช่องทาง: ' + ch);
+  }
+</script>
+</body>
+</html>
